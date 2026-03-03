@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 import com.rodrigoguzman.tt_variety_store.model.Client;
 
 @Repository
-public interface IClientRepository extends JpaRepository<Client, Long> {}
+public interface IClientRepository extends JpaRepository<Client, Long> {
+}

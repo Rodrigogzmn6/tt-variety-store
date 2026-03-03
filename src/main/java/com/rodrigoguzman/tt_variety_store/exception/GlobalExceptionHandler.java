@@ -15,7 +15,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<?> handleNotFound(ResourceNotFoundException e) {
         Map<String, Object> body = new HashMap<>();
-        
+
         body.put("timestamp", LocalDate.now());
         body.put("message", e.getMessage());
 

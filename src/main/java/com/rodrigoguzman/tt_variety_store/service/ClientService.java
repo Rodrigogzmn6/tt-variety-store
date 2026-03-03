@@ -12,7 +12,7 @@ import com.rodrigoguzman.tt_variety_store.model.Client;
 import com.rodrigoguzman.tt_variety_store.repository.IClientRepository;
 
 @Service
-public class ClientService implements IClientService{
+public class ClientService implements IClientService {
     @Autowired
     IClientRepository clientRepository;
 
@@ -28,27 +28,34 @@ public class ClientService implements IClientService{
 
     @Override
     public ClientDTO getClientByID(Long id) {
-        return Mapper.toDTO(clientRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Client not found with id: " + id)));
+        return Mapper.toDTO(clientRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Client not found with id: " + id)));
     }
 
     @Override
     public void deleteClient(Long id) {
-        clientRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Client not found with id: " + id));
-        
+        clientRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Client not found with id: " + id));
+
         clientRepository.deleteById(id);
     }
 
     @Override
     public ClientDTO updateClient(Long id, Client client) {
-        Client existingClient = clientRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Client not found with id: " + id));
+        Client existingClient = clientRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Client not found with id: " + id));
 
-        if(client.getName() != null && !client.getName().isEmpty()) existingClient.setName(client.getName());
+        if (client.getName() != null && !client.getName().isEmpty())
+            existingClient.setName(client.getName());
 
-        if(client.getLastName() != null && !client.getLastName().isEmpty()) existingClient.setLastName(client.getLastName());
+        if (client.getLastName() != null && !client.getLastName().isEmpty())
+            existingClient.setLastName(client.getLastName());
 
-        if(client.getDocumentNumber() != null && !client.getDocumentNumber().isEmpty()) existingClient.setDocumentNumber(client.getDocumentNumber());
+        if (client.getDocumentNumber() != null && !client.getDocumentNumber().isEmpty())
+            existingClient.setDocumentNumber(client.getDocumentNumber());
 
-        if(client.getSells() != null && !client.getSells().isEmpty()) existingClient.setSells(client.getSells());
+        if (client.getSells() != null && !client.getSells().isEmpty())
+            existingClient.setSells(client.getSells());
 
         return Mapper.toDTO(clientRepository.save(existingClient));
     }

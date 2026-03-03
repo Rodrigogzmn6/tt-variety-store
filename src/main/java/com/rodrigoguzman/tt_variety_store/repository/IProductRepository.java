@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 import com.rodrigoguzman.tt_variety_store.model.Product;
 
 @Repository
-public interface IProductRepository extends JpaRepository<Product, Long> {}
+public interface IProductRepository extends JpaRepository<Product, Long> {
+}
