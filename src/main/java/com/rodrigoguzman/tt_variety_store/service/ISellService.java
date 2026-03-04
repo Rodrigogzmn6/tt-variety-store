@@ -1,0 +1,17 @@
+package com.rodrigoguzman.tt_variety_store.service;
+
+import java.util.List;
+
+import com.rodrigoguzman.tt_variety_store.dto.SellDTO;
+
+public interface ISellService {
+    SellDTO createSell(SellDTO sell);
+
+    List<SellDTO> getAllSells();
+
+    SellDTO getSellById(Long id);
+
+    SellDTO updateSell(Long id, SellDTO sell);
+
+    void deleteSell(Long id);
+}

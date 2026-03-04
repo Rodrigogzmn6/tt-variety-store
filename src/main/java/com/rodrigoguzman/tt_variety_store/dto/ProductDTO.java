@@ -12,6 +12,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Builder
 public class ProductDTO {
+    private Long id;
     private String name, brand;
     private Double price, availableQuantity;
 }

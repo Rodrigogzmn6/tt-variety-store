@@ -42,6 +42,7 @@ public class Mapper {
                 : details.stream().map(Mapper::toDTO).toList();
 
         return SellDTO.builder()
+                .clientId(s.getClient().getId())
                 .date(s.getDate())
                 .total(s.getTotal())
                 .sellsDetails(detailDTOs)
@@ -65,6 +66,7 @@ public class Mapper {
             return null;
 
         return ProductDTO.builder()
+                .id(p.getId())
                 .name(p.getName())
                 .brand(p.getBrand())
                 .price(p.getPrice())

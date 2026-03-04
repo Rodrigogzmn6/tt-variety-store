@@ -14,6 +14,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Builder
 public class ClientDTO {
+    private Long id;
     private String name, lastName, documentNumber;
     private List<SellDTO> sells;
 }

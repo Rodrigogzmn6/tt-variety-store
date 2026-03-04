@@ -15,6 +15,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Builder
 public class SellDTO {
+    private Long clientId;
     private LocalDate date;
     private Double total;
     private List<SellDetailDTO> sellsDetails;
