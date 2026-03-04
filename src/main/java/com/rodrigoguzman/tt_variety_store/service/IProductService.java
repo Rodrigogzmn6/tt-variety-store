@@ -15,4 +15,6 @@ public interface IProductService {
     ProductDTO updateProduct(Long id, Product product);
 
     void deleteProduct(Long id);
+
+    List<ProductDTO> getProductsLackOfStock();
 }

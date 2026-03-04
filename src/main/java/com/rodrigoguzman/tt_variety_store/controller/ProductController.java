@@ -48,4 +48,9 @@ public class ProductController {
         productService.deleteProduct(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/lack-of-stock")
+    public ResponseEntity<List<ProductDTO>> getProductsLackOfStock() {
+        return ResponseEntity.ok(productService.getProductsLackOfStock());
+    }
 }

@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.rodrigoguzman.tt_variety_store.dto.ProductDTO;
 import com.rodrigoguzman.tt_variety_store.dto.SellDTO;
 import com.rodrigoguzman.tt_variety_store.service.ISellService;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -47,4 +48,10 @@ public class SellController {
         sellService.deleteSell(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/products/{id}")
+    public ResponseEntity<List<ProductDTO>> getSellProducts(@PathVariable Long id) {
+        return ResponseEntity.ok(sellService.getProductsBySellId(id));
+    }
+
 }

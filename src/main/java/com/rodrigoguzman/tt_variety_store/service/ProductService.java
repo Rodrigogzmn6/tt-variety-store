@@ -62,4 +62,9 @@ public class ProductService implements IProductService {
 
         productRepository.deleteById(id);
     }
+
+    @Override
+    public List<ProductDTO> getProductsLackOfStock() {
+        return productRepository.findAllByAvailableQuantityLessThan(5.0).stream().map(Mapper::toDTO).toList();
+    }
 }

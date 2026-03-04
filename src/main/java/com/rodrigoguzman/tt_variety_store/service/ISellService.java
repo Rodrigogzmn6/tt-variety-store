@@ -2,6 +2,7 @@ package com.rodrigoguzman.tt_variety_store.service;
 
 import java.util.List;
 
+import com.rodrigoguzman.tt_variety_store.dto.ProductDTO;
 import com.rodrigoguzman.tt_variety_store.dto.SellDTO;
 
 public interface ISellService {
@@ -14,4 +15,6 @@ public interface ISellService {
     SellDTO updateSell(Long id, SellDTO sell);
 
     void deleteSell(Long id);
+
+    List<ProductDTO> getProductsBySellId(Long id);
 }

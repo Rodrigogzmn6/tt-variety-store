@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.rodrigoguzman.tt_variety_store.dto.ProductDTO;
 import com.rodrigoguzman.tt_variety_store.dto.SellDTO;
 import com.rodrigoguzman.tt_variety_store.exception.ResourceNotFoundException;
 import com.rodrigoguzman.tt_variety_store.mapper.Mapper;
@@ -113,4 +114,13 @@ public class SellService implements ISellService {
         sellRepository.deleteById(id);
     }
 
+    @Override
+    public List<ProductDTO> getProductsBySellId(Long id) {
+        Sell sell = sellRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Sell not found with id: " + id));
+
+        List<SellDetail> sellsDetails = sell.getSellsDetails();
+
+        return sellsDetails.stream().map(SellDetail::getProduct).map(Mapper::toDTO).toList();
+    }
 }
