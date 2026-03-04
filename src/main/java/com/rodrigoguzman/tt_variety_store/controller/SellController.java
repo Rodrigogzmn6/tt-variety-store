@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.rodrigoguzman.tt_variety_store.dto.GreatestSellDTO;
 import com.rodrigoguzman.tt_variety_store.dto.ProductDTO;
 import com.rodrigoguzman.tt_variety_store.dto.SellDTO;
 import com.rodrigoguzman.tt_variety_store.model.DaySells;
@@ -61,4 +62,8 @@ public class SellController {
         return ResponseEntity.ok(sellService.getDaySells(sellDate));
     }
 
+    @GetMapping("/greatest-sell")
+    public ResponseEntity<GreatestSellDTO> getGreatestSell() {
+        return ResponseEntity.ok(sellService.getGreatestSell());
+    }
 }

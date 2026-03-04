@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.rodrigoguzman.tt_variety_store.dto.ProductDTO;
 import com.rodrigoguzman.tt_variety_store.dto.SellDTO;
+import com.rodrigoguzman.tt_variety_store.dto.GreatestSellDTO;
 import com.rodrigoguzman.tt_variety_store.model.DaySells;
 
 public interface ISellService {
@@ -21,4 +22,6 @@ public interface ISellService {
     List<ProductDTO> getProductsBySellId(Long id);
 
     DaySells getDaySells(LocalDate date);
+
+    GreatestSellDTO getGreatestSell();
 }

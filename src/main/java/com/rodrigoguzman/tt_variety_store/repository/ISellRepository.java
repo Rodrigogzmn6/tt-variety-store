@@ -10,4 +10,6 @@ import java.time.LocalDate;
 @Repository
 public interface ISellRepository extends JpaRepository<Sell, Long> {
     List<Sell> findAllByDate(LocalDate date);
+
+    Sell findTopByOrderByTotalDesc();
 }

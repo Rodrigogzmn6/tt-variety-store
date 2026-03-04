@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.rodrigoguzman.tt_variety_store.dto.ProductDTO;
 import com.rodrigoguzman.tt_variety_store.dto.SellDTO;
+import com.rodrigoguzman.tt_variety_store.dto.GreatestSellDTO;
 import com.rodrigoguzman.tt_variety_store.exception.ResourceNotFoundException;
 import com.rodrigoguzman.tt_variety_store.mapper.Mapper;
 import com.rodrigoguzman.tt_variety_store.model.Client;
@@ -138,4 +139,17 @@ public class SellService implements ISellService {
                 .build();
     }
 
+    @Override
+    public GreatestSellDTO getGreatestSell() {
+        Sell maxTotalSell = sellRepository.findTopByOrderByTotalDesc();
+
+        return GreatestSellDTO.builder()
+                .sellId(maxTotalSell.getId())
+                .total(maxTotalSell.getTotal())
+                .totalProducts(
+                        maxTotalSell.getSellsDetails().stream().map(SellDetail::getQuantity).reduce(0.0, Double::sum))
+                .clientName(maxTotalSell.getClient().getName())
+                .clientLastName(maxTotalSell.getClient().getLastName())
+                .build();
+    }
 }
