@@ -1,5 +1,6 @@
 package com.rodrigoguzman.tt_variety_store.service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,6 +12,7 @@ import com.rodrigoguzman.tt_variety_store.dto.SellDTO;
 import com.rodrigoguzman.tt_variety_store.exception.ResourceNotFoundException;
 import com.rodrigoguzman.tt_variety_store.mapper.Mapper;
 import com.rodrigoguzman.tt_variety_store.model.Client;
+import com.rodrigoguzman.tt_variety_store.model.DaySells;
 import com.rodrigoguzman.tt_variety_store.model.Product;
 import com.rodrigoguzman.tt_variety_store.model.Sell;
 import com.rodrigoguzman.tt_variety_store.model.SellDetail;
@@ -123,4 +125,17 @@ public class SellService implements ISellService {
 
         return sellsDetails.stream().map(SellDetail::getProduct).map(Mapper::toDTO).toList();
     }
+
+    @Override
+    public DaySells getDaySells(LocalDate date) {
+        List<Sell> daySells = sellRepository.findAllByDate(date);
+
+        Integer totalSells = daySells.size();
+        Double totalSellsAmount = daySells.stream().map(Sell::getTotal).reduce(0.0, Double::sum);
+        return DaySells.builder()
+                .totalSellsAmount(totalSellsAmount)
+                .totalSells(totalSells)
+                .build();
+    }
+
 }

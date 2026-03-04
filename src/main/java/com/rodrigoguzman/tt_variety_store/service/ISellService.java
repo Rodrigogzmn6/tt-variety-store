@@ -1,9 +1,11 @@
 package com.rodrigoguzman.tt_variety_store.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import com.rodrigoguzman.tt_variety_store.dto.ProductDTO;
 import com.rodrigoguzman.tt_variety_store.dto.SellDTO;
+import com.rodrigoguzman.tt_variety_store.model.DaySells;
 
 public interface ISellService {
     SellDTO createSell(SellDTO sell);
@@ -17,4 +19,6 @@ public interface ISellService {
     void deleteSell(Long id);
 
     List<ProductDTO> getProductsBySellId(Long id);
+
+    DaySells getDaySells(LocalDate date);
 }

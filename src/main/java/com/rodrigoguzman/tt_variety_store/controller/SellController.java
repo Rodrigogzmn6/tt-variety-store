@@ -1,5 +1,6 @@
 package com.rodrigoguzman.tt_variety_store.controller;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.rodrigoguzman.tt_variety_store.dto.ProductDTO;
 import com.rodrigoguzman.tt_variety_store.dto.SellDTO;
+import com.rodrigoguzman.tt_variety_store.model.DaySells;
 import com.rodrigoguzman.tt_variety_store.service.ISellService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -52,6 +54,11 @@ public class SellController {
     @GetMapping("/products/{id}")
     public ResponseEntity<List<ProductDTO>> getSellProducts(@PathVariable Long id) {
         return ResponseEntity.ok(sellService.getProductsBySellId(id));
+    }
+
+    @GetMapping("/day/{sellDate}")
+    public ResponseEntity<DaySells> getDaySellTotals(@PathVariable LocalDate sellDate) {
+        return ResponseEntity.ok(sellService.getDaySells(sellDate));
     }
 
 }
