@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: tt-variety-store-app
+    ports:
+      - "8080:8080"
+    environment:
+      # Constants passed to the application.properties as environment variables
+      - DB_URL=${DB_URL}user=${DB_USER}&password=${DB_PASS}
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASS}
+    restart: always
